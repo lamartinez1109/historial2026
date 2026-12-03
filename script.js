@@ -26,7 +26,7 @@ const CATEGORIES = [
     desc:"Encuentros deportivos, muestras artísticas, música y recreación." },
   { id:"encuentros",  name:"Participación en encuentros y programas educativos", icon:"🤝", color:"#1d8f8a", keys:["encuentro","programa","exposicion"],
     desc:"Experiencias vinculadas con programas provinciales, nacionales o institucionales." },
-  { id:"distinciones",name:"Distinciones", icon:"🏅", color:"#f2c230", keys:["distincion","premio","reconocimiento"],
+  { id:"distinciones",name:"Distinciones / Premios", icon:"🏅", color:"#f2c230", keys:["distincion","premio","reconocimiento"],
     desc:"Premios y reconocimientos recibidos por la comunidad educativa." }
 ];
 
