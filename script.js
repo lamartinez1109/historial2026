@@ -6,7 +6,7 @@
 const CONFIG = {
   // Pegar aquí la URL de la "aplicación web" de Apps Script (termina en /exec).
   // Mientras esté vacía, el sitio muestra DATOS DE DEMOSTRACIÓN.
-  API_URL: "https://script.google.com/macros/s/AKfycbw-6Qb-7CDWfmAmz3SFSJixvuZMOm76FjCBqDJVJ1c3YTMTeTGfYfDqikbTuKuqbI7bwA/exec",
+  API_URL: "https://script.google.com/macros/s/AKfycbwI0oFBNqfgQR5HjyThyHvX_vwXQxQsuaXT586GGDoni9RUXK6EkxXa-fynNJ-ZOjOwDw/exec",
   // Imagen de fondo de la portada (opcional). Ej.: "fondo.jpg". Vacío = fondo institucional.
   HERO_IMAGE: ""
 };
@@ -26,7 +26,7 @@ const CATEGORIES = [
     desc:"Encuentros deportivos, muestras artísticas, música y recreación." },
   { id:"encuentros",  name:"Participación en encuentros y programas educativos", icon:"🤝", color:"#1d8f8a", keys:["encuentro","programa","exposicion"],
     desc:"Experiencias vinculadas con programas provinciales, nacionales o institucionales." },
-  { id:"distinciones",name:"Distinciones / Premios", icon:"🏅", color:"#f2c230", keys:["distincion","premio","reconocimiento"],
+  { id:"distinciones",name:"Distinciones", icon:"🏅", color:"#f2c230", keys:["distincion","premio","reconocimiento"],
     desc:"Premios y reconocimientos recibidos por la comunidad educativa." }
 ];
 
@@ -75,11 +75,12 @@ function gradesOf(e) {
 function splitGrades(g) {
   return String(g || "").split(/[,;\/\n]|\sy\s/i).map(s => s.trim()).filter(Boolean);
 }
-/** Fecha legible; si no se puede interpretar, devuelve el texto original. */
+/** Fecha corta dd/mm (el año es siempre 2026). Si no se puede interpretar, devuelve el texto original. */
 function fmtDate(iso) {
   if (!iso) return "";
   const d = new Date(iso + (iso.length === 10 ? "T12:00:00" : ""));
-  return isNaN(d) ? iso : d.toLocaleDateString("es-AR", { day:"numeric", month:"long", year:"numeric" });
+  if (isNaN(d)) return iso;
+  return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0");
 }
 const ts = e => { const d = new Date(e.date || e.timestamp || 0); return isNaN(d) ? 0 : d.getTime(); };
 
