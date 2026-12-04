@@ -6,7 +6,7 @@
 const CONFIG = {
   // Pegar aquí la URL de la "aplicación web" de Apps Script (termina en /exec).
   // Mientras esté vacía, el sitio muestra DATOS DE DEMOSTRACIÓN.
-  API_URL: "https://script.google.com/macros/s/AKfycbzlfHYKHC9Ey4eSRGxxaIb2VF2My6PKxUCKSsUuDagT257N4H8M1uAeayZTw3cy7UTWlQ/exec",
+  API_URL: "https://script.google.com/macros/s/AKfycbw-6Qb-7CDWfmAmz3SFSJixvuZMOm76FjCBqDJVJ1c3YTMTeTGfYfDqikbTuKuqbI7bwA/exec",
   // Imagen de fondo de la portada (opcional). Ej.: "fondo.jpg". Vacío = fondo institucional.
   HERO_IMAGE: ""
 };
